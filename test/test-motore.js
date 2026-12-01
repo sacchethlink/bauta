@@ -174,5 +174,31 @@ const restano010 = [
 for (const [nome, testo, resta] of restano010) { const out = copri(testo); check(`${nome} → ${out}`, out.includes(resta)); }
 check('un numero davanti a parole qualsiasi non è un indirizzo', Core.analyze('Abbiamo 3 Grandi Obiettivi per il 2025.').every(e => e.type !== 'INDIRIZZO'));
 
+// 12. Versione 0.12: vie con parole comuni e vie straniere col trattino, luoghi composti, nomi a inizio frase
+const v012 = [
+  ['via con una parola comune nel nome', 'Vettore: Trasporti Italia S.r.l. Via del Lavoro 50 00124 Roma, Italia. Consegna in Via del Commercio 456, 00234 Milano.', ['Via del Lavoro 50', '00124 Roma', 'Via del Commercio 456']],
+  ['vie straniere col trattino', 'Il mio indirizzo di Glichenberg-Strasse 1683 è cambiato. ADDRESS:Pasquale-Meyer-Weg 166, 12345 Cityname e "671 Adelgunde-Reising-Ring".', ['Glichenberg-Strasse 1683', 'Pasquale-Meyer-Weg 166', 'Adelgunde-Reising-Ring']],
+  ['numero davanti e tipo di via maiuscolo', 'Ufficio con sede al 4 Robson Pass. Spedire a 815 rue Nicolas Costa, Apt. 6.', ['4 Robson Pass', 'Nicolas Costa', 'Apt. 6']],
+  ['vie spagnole e provincia', "Residente all'Alameda Luz Querol 537 Apt. 01. Sede in Via Tiziano 3, 20123 Milano MI, Italy.", ['Alameda Luz Querol 537', 'Via Tiziano 3', '20123 Milano MI']],
+  ['nome di luogo col civico', 'Ci vediamo presso Melchi 2 oppure nella sede in Dorfweid 908 o al parco di Streccia 44A.', ['Melchi 2', 'Dorfweid 908', 'Streccia 44A']],
+  ['luoghi col trattino', "Escursione a Val-de-Travers e incontro alla stazione di Corsier-sur-Vevey, poi Bois-d'Amont.", ['Val-de-Travers', 'Corsier-sur-Vevey', "Bois-d'Amont"]],
+  ['luoghi composti', "Il Comune di Tuoro sul Trasimeno e la visita a Francavilla al Mare. Abito a Piacenza d'Adige.", ['Tuoro sul Trasimeno', 'Francavilla al Mare', "Piacenza d'Adige"]],
+  ['nomi stranieri a inizio frase', 'Touka ha aggiunto un documento. Mathéa ha condiviso un poemetto. Zayd mi ha chiesto aiuto. Glenna ama i puzzle.', ['Touka', 'Mathéa', 'Zayd', 'Glenna']],
+  ['nome chiamato a inizio riga', 'Lygia, puoi aiutarmi?\nSabesh, per favore conferma la tua presenza.', ['Lygia', 'Sabesh']],
+  ['cognomi con Del e Al', 'Sergeï Del Sonno è stato selezionato. Didier Al Fares preferisce un approccio diverso.', ['Sergeï', 'Del Sonno', 'Al Fares']],
+  ['titolo in minuscolo', 'Ne parlerà il responsabile, il sig. Wright. Chiedi anche al dott. Kowalski.', ['Wright', 'Kowalski']],
+];
+for (const [nome, testo, dati] of v012) { const out = copri(testo); for (const d of dati) check(`${nome}: "${d}" ancora visibile in → ${out}`, !out.includes(d)); }
+const restano012 = [
+  ['"In fede" non è un nome', 'In fede,\nIl Responsabile', 'In fede'],
+  ['la via si ferma prima della frase', 'Ci vediamo in Via Roma per la riunione.', 'per la riunione'],
+  ['aule e binari non sono indirizzi', 'La riunione è presso la Sala 2, il seminario in Aula 7, il treno dal Binario 3.', 'Sala 2, il seminario in Aula 7, il treno dal Binario 3'],
+  ['"Ricorda," a inizio riga non è un nome', 'Ricorda, il tuo abbonamento scade a fine mese.', 'Ricorda, il tuo'],
+  ['modelli col trattino non sono luoghi', 'Business-to-Business e Peer-to-Peer sono modelli diversi.', 'Peer-to-Peer'],
+  ['anni dopo un nome non sono civici', 'Il progetto presso Expo 2015 è concluso.', '2015'],
+  ['titoli di sezione con numero restano', 'Il Capitolo 5 e la Tabella 2 descrivono la procedura.', 'Capitolo 5 e la Tabella 2'],
+];
+for (const [nome, testo, resta] of restano012) { const out = copri(testo); check(`${nome} → ${out}`, out.includes(resta)); }
+
 console.log(`\n${ok} controlli superati, ${ko} non superati.`);
 process.exit(ko ? 1 : 0);
