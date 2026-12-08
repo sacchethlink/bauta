@@ -6,20 +6,20 @@ Due banchi di prova pubblici con testi italiani sintetici. Per ognuno, metà dei
 
 Testi: 2000 ([ai4privacy/open-pii-masking-500k-ai4privacy](https://huggingface.co/datasets/ai4privacy/open-pii-masking-500k-ai4privacy), CC BY 4.0).
 
-- Dati coperti per intero: **93,0%** (4191 su 4508)
-- Caratteri di dati personali coperti: **96,9%**
+- Dati coperti per intero: **93,1%** (4199 su 4508)
+- Caratteri di dati personali coperti: **97,0%**
 - Testo normale coperto per eccesso: **1,5%**
 
 | Tipo di dato (etichetta del dataset) | Quanti | Coperti per intero | Caratteri coperti |
 |---|---:|---:|---:|
-| GIVENNAME | 1356 | 97,2% | 98,0% |
+| GIVENNAME | 1356 | 97,3% | 98,1% |
 | SURNAME | 611 | 97,4% | 98,7% |
 | CITY | 343 | 95,9% | 97,5% |
-| TELEPHONENUM | 341 | 97,9% | 98,8% |
+| TELEPHONENUM | 341 | 98,8% | 99,2% |
 | DATE | 256 | 100,0% | 100,0% |
 | TIME | 208 | 95,2% | 96,5% |
 | STREET | 206 | 94,7% | 98,3% |
-| EMAIL | 206 | 96,6% | 98,9% |
+| EMAIL | 206 | 98,5% | 99,4% |
 | IDCARDNUM | 191 | 99,0% | 99,3% |
 | BUILDINGNUM | 172 | 70,3% | 70,5% |
 | TITLE | 153 | 74,5% | 71,3% |
@@ -37,20 +37,20 @@ Testi: 2000 ([ai4privacy/open-pii-masking-500k-ai4privacy](https://huggingface.c
 
 Testi: 2000 ([ai4privacy/open-pii-masking-500k-ai4privacy](https://huggingface.co/datasets/ai4privacy/open-pii-masking-500k-ai4privacy), CC BY 4.0).
 
-- Dati coperti per intero: **95,2%** (4291 su 4508)
-- Caratteri di dati personali coperti: **97,7%**
+- Dati coperti per intero: **95,3%** (4298 su 4508)
+- Caratteri di dati personali coperti: **97,8%**
 - Testo normale coperto per eccesso: **1,9%**
 
 | Tipo di dato (etichetta del dataset) | Quanti | Coperti per intero | Caratteri coperti |
 |---|---:|---:|---:|
-| GIVENNAME | 1356 | 97,2% | 98,0% |
+| GIVENNAME | 1356 | 97,3% | 98,1% |
 | SURNAME | 611 | 97,4% | 98,7% |
 | CITY | 343 | 95,9% | 97,5% |
-| TELEPHONENUM | 341 | 98,8% | 99,1% |
+| TELEPHONENUM | 341 | 99,4% | 99,4% |
 | DATE | 256 | 100,0% | 100,0% |
 | TIME | 208 | 95,2% | 97,9% |
 | STREET | 206 | 94,7% | 98,3% |
-| EMAIL | 206 | 96,6% | 99,0% |
+| EMAIL | 206 | 98,5% | 99,4% |
 | IDCARDNUM | 191 | 99,0% | 99,3% |
 | BUILDINGNUM | 172 | 88,4% | 88,2% |
 | TITLE | 153 | 75,2% | 72,3% |
@@ -68,8 +68,8 @@ Testi: 2000 ([ai4privacy/open-pii-masking-500k-ai4privacy](https://huggingface.c
 
 Testi: 600 ([gretelai/synthetic_pii_finance_multilingual](https://huggingface.co/datasets/gretelai/synthetic_pii_finance_multilingual), Apache 2.0).
 
-- Dati coperti per intero: **70,7%** (2157 su 3050)
-- Caratteri di dati personali coperti: **81,3%**
+- Dati coperti per intero: **71,7%** (2187 su 3050)
+- Caratteri di dati personali coperti: **82,1%**
 - Testo normale coperto per eccesso: **10,0%**
 
 | Tipo di dato (etichetta del dataset) | Quanti | Coperti per intero | Caratteri coperti |
@@ -79,37 +79,37 @@ Testi: 600 ([gretelai/synthetic_pii_finance_multilingual](https://huggingface.co
 | street_address | 462 | 87,7% | 95,8% |
 | date | 395 | 62,8% | 71,0% |
 | time | 113 | 43,4% | 54,5% |
-| phone_number | 84 | 88,1% | 89,6% |
+| phone_number | 84 | 89,3% | 90,1% |
 | email | 78 | 91,0% | 91,8% |
 | date_of_birth | 41 | 82,9% | 77,5% |
 | first_name | 36 | 97,2% | 98,2% |
 | customer_id | 29 | 75,9% | 85,4% |
-| account_pin | 28 | 60,7% | 69,4% |
+| account_pin | 28 | 71,4% | 77,8% |
 | iban | 24 | 79,2% | 95,6% |
-| credit_card_number | 24 | 66,7% | 70,6% |
+| credit_card_number | 24 | 91,7% | 94,8% |
 | swift_bic_code | 20 | 95,0% | 99,1% |
-| credit_card_security_code | 19 | 10,5% | 10,7% |
+| credit_card_security_code | 19 | 36,8% | 37,5% |
 | passport_number | 18 | 100,0% | 100,0% |
 | employee_id | 17 | 70,6% | 80,3% |
 | bank_routing_number | 17 | 94,1% | 94,1% |
-| ssn | 17 | 58,8% | 65,8% |
+| ssn | 17 | 94,1% | 95,5% |
 | last_name | 17 | 94,1% | 92,3% |
-| driver_license_number | 15 | 40,0% | 65,1% |
+| driver_license_number | 15 | 60,0% | 70,9% |
 | ipv4 | 13 | 100,0% | 100,0% |
-| password | 11 | 0,0% | 11,3% |
+| password | 11 | 18,2% | 22,7% |
 | bban | 8 | 100,0% | 100,0% |
 | local_latlng | 8 | 62,5% | 61,3% |
 | api_key | 8 | 12,5% | 6,1% |
 | user_name | 7 | 42,9% | 53,1% |
-| ipv6 | 4 | 0,0% | 1,9% |
+| ipv6 | 4 | 100,0% | 100,0% |
 | date_time | 3 | 100,0% | 100,0% |
 
 ## Gretel (documenti finanziari) · modalità Anonima
 
 Testi: 600 ([gretelai/synthetic_pii_finance_multilingual](https://huggingface.co/datasets/gretelai/synthetic_pii_finance_multilingual), Apache 2.0).
 
-- Dati coperti per intero: **72,7%** (2218 su 3050)
-- Caratteri di dati personali coperti: **82,6%**
+- Dati coperti per intero: **73,2%** (2234 su 3050)
+- Caratteri di dati personali coperti: **83,0%**
 - Testo normale coperto per eccesso: **10,5%**
 
 | Tipo di dato (etichetta del dataset) | Quanti | Coperti per intero | Caratteri coperti |
@@ -119,7 +119,7 @@ Testi: 600 ([gretelai/synthetic_pii_finance_multilingual](https://huggingface.co
 | street_address | 462 | 88,1% | 96,1% |
 | date | 395 | 63,0% | 71,7% |
 | time | 113 | 44,2% | 54,9% |
-| phone_number | 84 | 88,1% | 91,1% |
+| phone_number | 84 | 89,3% | 91,7% |
 | email | 78 | 91,0% | 91,8% |
 | date_of_birth | 41 | 82,9% | 77,5% |
 | first_name | 36 | 97,2% | 98,2% |
@@ -132,16 +132,16 @@ Testi: 600 ([gretelai/synthetic_pii_finance_multilingual](https://huggingface.co
 | passport_number | 18 | 100,0% | 100,0% |
 | employee_id | 17 | 70,6% | 80,3% |
 | bank_routing_number | 17 | 94,1% | 94,1% |
-| ssn | 17 | 58,8% | 77,7% |
+| ssn | 17 | 94,1% | 98,5% |
 | last_name | 17 | 94,1% | 92,3% |
-| driver_license_number | 15 | 40,0% | 65,1% |
+| driver_license_number | 15 | 60,0% | 70,9% |
 | ipv4 | 13 | 100,0% | 100,0% |
-| password | 11 | 0,0% | 11,3% |
+| password | 11 | 18,2% | 22,7% |
 | bban | 8 | 100,0% | 100,0% |
 | local_latlng | 8 | 62,5% | 61,3% |
 | api_key | 8 | 12,5% | 6,1% |
 | user_name | 7 | 42,9% | 53,1% |
-| ipv6 | 4 | 0,0% | 1,9% |
+| ipv6 | 4 | 100,0% | 100,0% |
 | date_time | 3 | 100,0% | 100,0% |
 
 _I testi dei banchi di prova sono sintetici: nessun dato reale. Ogni dataset usa le sue categorie, che non coincidono sempre con quelle di Bauta._
