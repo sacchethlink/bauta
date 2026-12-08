@@ -200,5 +200,30 @@ const restano012 = [
 ];
 for (const [nome, testo, resta] of restano012) { const out = copri(testo); check(`${nome} → ${out}`, out.includes(resta)); }
 
+// 13. Versione 0.13: codici dopo la loro etichetta, telefoni ed email internazionali, nomi in un elenco di dati
+const v013 = [
+  ['password dopo l\'etichetta', 'Password: W$15*Bdd5ALd5& Oggetto: licenza. La password è Gatto2024.', ['W$15*Bdd5ALd5&', 'Gatto2024']],
+  ['PIN e codice di sicurezza', "L'account PIN di Ingrid Wahlström è 2743. Nuovo PIN di sicurezza: 4022. Codice di sicurezza della carta di credito: 674. CVV (827).", ['2743', '4022', '674', '827']],
+  ['carta con etichetta anche senza controllo', 'Numero di carta di credito: 3744 6120 3420 720. N. Carta: 5321 4567 8901 2345 Intestatario: Luca Rossi', ['3744 6120 3420 720', '5321 4567 8901 2345']],
+  ['patente dopo l\'etichetta', 'Numero di patente: C35-5710-197-76. Driver License: L16-2833-001-36. Patente n. 38-792559-86.', ['C35-5710-197-76', 'L16-2833-001-36', '38-792559-86']],
+  ['codici fiscali stranieri dopo l\'etichetta', 'Codice Fiscale: 900711-0902. SSN: ZZ 47 02 87 T. "Numero di previdenza sociale" indica 550714-1074.', ['900711-0902', 'ZZ 47 02 87 T', '550714-1074']],
+  ['IPv6', 'Indirizzo IPv6: 83ef:d4ad:a27d:56b0:7f38:6c70:926f:8ee6 e 2001:db8::ff00:42:8329.', ['83ef:d4ad:a27d:56b0:7f38:6c70:926f:8ee6', '2001:db8::ff00:42:8329']],
+  ['telefoni con 00 e blocchi lunghi', 'Chiama 0041.733575316, 0041 454113379 o +322 615 182 1285.', ['0041.733575316', '0041 454113379', '+322 615 182 1285']],
+  ['email con lettere accentate', 'Scrivi a maëlielaubinger@gmail.com o a andriukühnema@hotmail.com.', ['maëlielaubinger@gmail.com', 'andriukühnema@hotmail.com']],
+  ['nomi in un elenco di dati', 'Compila il modulo con i tuoi dati: Jeyatharan, Brousek, AM@outlook.com. Controlla che i tuoi dati siano corretti: Lejla, Rochereau, dicembre/72.', ['Jeyatharan', 'Brousek', 'Lejla', 'Rochereau']],
+];
+for (const [nome, testo, dati] of v013) { const out = copri(testo); for (const d of dati) check(`${nome}: "${d}" ancora visibile in → ${out}`, !out.includes(d)); }
+const restano013 = [
+  ['"la password è cambiata" resta', 'La password è cambiata ieri: cambiare la password ogni mese.', 'La password è cambiata ieri'],
+  ['patente senza numero resta', 'Patente B, automunita. Ha la patente da 10 anni.', 'Patente B, automunita. Ha la patente da 10 anni.'],
+  ['PIN e codice di sicurezza senza valore restano', 'Il PIN è personale. Codice di sicurezza: vedi retro.', 'Il PIN è personale. Codice di sicurezza: vedi retro.'],
+  ['codice fiscale italiano resta un codice fiscale', 'Codice fiscale: RSSMRA85H12F205Y', 'Codice fiscale: '],
+  ['elenco di parole comuni dopo i due punti resta', 'I dati richiesti: Nome, Cognome, Email e telefono 2 volte.', 'Nome, Cognome, Email'],
+  ['codice C++ non è un IPv6', 'Usa std::vector e a::b nel codice.', 'std::vector e a::b'],
+];
+for (const [nome, testo, resta] of restano013) { const out = copri(testo); check(`${nome} → ${out}`, out.includes(resta)); }
+check('codice fiscale italiano con il suo tipo', Core.analyze('Codice fiscale: RSSMRA85H12F205Y').some(e => e.type === 'CF'));
+check('carta valida dopo l\'etichetta supera il controllo', Core.analyze('Numero carta 4111 1111 1111 1111').some(e => e.type === 'CARTA' && e.valid));
+
 console.log(`\n${ok} controlli superati, ${ko} non superati.`);
 process.exit(ko ? 1 : 0);
