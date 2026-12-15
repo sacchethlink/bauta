@@ -225,5 +225,42 @@ for (const [nome, testo, resta] of restano013) { const out = copri(testo); check
 check('codice fiscale italiano con il suo tipo', Core.analyze('Codice fiscale: RSSMRA85H12F205Y').some(e => e.type === 'CF'));
 check('carta valida dopo l\'etichetta supera il controllo', Core.analyze('Numero carta 4111 1111 1111 1111').some(e => e.type === 'CARTA' && e.valid));
 
+// 14. Versione 0.14: nomi a inizio frase e in firma, vie e comuni composti, codici misti, età e sesso dopo l'etichetta
+const v014 = [
+  ['nome chiamato a metà messaggio', 'Grazie per il codice. Goutam, hai già scritto il testo? Francois, vorresti creare un mosaico?', ['Goutam', 'Francois']],
+  ['due nomi uniti dalla e', 'Stéfan e Shejma hanno un anniversario.', ['Stéfan', 'Shejma']],
+  ['che cosa è una persona', 'Ezzat può aiutarmi con la pulizia. Pratyush è un allenatore di basket. Gada è sempre felice di aiutare.', ['Ezzat', 'Pratyush', 'Gada']],
+  ['firma dopo i saluti', 'Resto a disposizione.\nCordiali saluti,\nKrzysztof', ['Krzysztof']],
+  ['firma col trattino', 'Vuoi unirti a me? - Preethika', ['Preethika']],
+  ['persona dopo l\'etichetta', 'Responsabile: Zbigniew\nNome del proponente: Esmerlin, sesso: Femmina', ['Zbigniew', 'Esmerlin']],
+  ['vie composte', 'Ci vediamo presso Via San Francesco a Patria 1, Borgo Virgilio. Il recapito è Autostrada del Sole 1381. Incontro al 309 Strada di Pieve al Bozzone.', ['Via San Francesco a Patria 1', 'Autostrada del Sole 1381', 'Strada di Pieve al Bozzone']],
+  ['via con una parola di salute o un ente nel nome', 'Sede legale: Via della Convalescenza 12, 00199 Roma. Address: Piazza Ospedale Maggiore, 3, 20162 Milano.', ['Via della', '12,', 'Piazza', ', 3']],
+  ['comuni composti', 'Il negozio di tessuti in Bagno a Ripoli, la manutenzione a San Felice a Cancello e la sede: Prignano sulla Secchia.', ['Bagno a', 'San Felice a', 'Prignano sulla']],
+  ['luogo dopo l\'etichetta', 'Città: Altstätten\nLuogo: Mettlen, 28/10/1991', ['Altstätten', 'Mettlen']],
+  ['indirizzi attaccati nei formati bancari', "/AD=SE,53 Nygatan, Apt. 9 LOC+45+11 Canale Fantozzi, Rezzanello'", ['53 Nygatan', 'Apt. 9', '11 Canale Fantozzi']],
+  ['codici con lettere e cifre', 'Dipendente Fj-78108, clienti Va6845-V e W288692-Lh, documento 74-729480-27, CHE-700-986-977.', ['Fj-78108', 'Va6845-V', 'W288692-Lh', '74-729480-27', 'CHE-700-986-977']],
+  ['etichette nei file di dati', '"driver_license_number": "B2-55810-27", "security_code": "552", "password": "ab12!xy"', ['B2-55810-27', '552', 'ab12!xy']],
+  ['ultime cifre della carta', 'Carta **** **** **** 522, ultime tre cifre: 039', ['522', '039']],
+  ['IBAN con cifre in più', 'IBAN: IT65 Z010 0032 1234 5678 9123 4567', ['4567', '567', ' 7']],
+  ['telefoni con blocchi lunghi', 'Il numero è 0100.080527318, oppure 0032-12-3456789.', ['0100.080527318', '0032-12-3456789']],
+  ['coordinate con N ed E', 'Posizione geografica 41.7132695 S, 59.612484 W.', ['41.7132695', '59.612484']],
+  ['età e sesso', "L'età del candidato è: 88. Qual è la tua età? 51\nIl mio sesso è M. Posso portare mio figlio 4 anni?", ['88', '51', 'è M', '4 anni']],
+];
+for (const [nome, testo, dati] of v014) { const out = copri(testo); for (const d of dati) check(`${nome}: "${d}" ancora visibile in → ${out}`, !out.includes(d)); }
+const restano014 = [
+  ['parole che aprono la frase restano', 'Fatto, puoi chiudere. Volendo, puoi rimandare. Altrimenti, dimmi come fare.', 'Fatto, puoi chiudere. Volendo, puoi rimandare. Altrimenti, dimmi come fare.'],
+  ['strumenti a inizio frase restano', 'Python è un linguaggio. Bauta è uno strumento.', 'Python è un linguaggio. Bauta è uno strumento.'],
+  ['reparto dopo i saluti resta', 'Cordiali saluti,\nUfficio Acquisti', 'Ufficio Acquisti'],
+  ['etichette senza un nome restano', 'Responsabile: Ufficio Acquisti\nContatto: Telefono\nLuogo: Online\nCittà: da definire', 'Responsabile: Ufficio Acquisti\nContatto: Telefono\nLuogo: Online\nCittà: da definire'],
+  ['durate e quantità non sono età', "Sono 10 anni che lavoro qui. Fascia d'età, 18 iscritti.", "Sono 10 anni che lavoro qui. Fascia d'età, 18 iscritti."],
+  ['autostrade e moli con la sigla restano', 'Autostrada A4 chiusa. Molo 5.', 'Autostrada A4 chiusa. Molo 5.'],
+  ['sesso senza valore resta', 'Il sesso (opzionale). Sesso o genere.', 'Il sesso (opzionale). Sesso o genere.'],
+  ['voci di bilancio inglesi restano', 'Cash and Cash Equivalents, Retained Earnings, Investing Activities', 'Cash and Cash Equivalents, Retained Earnings, Investing Activities'],
+  ['via e città restano separate', 'Ci vediamo in Via Verdi a Milano alle 10.', '] a ['],
+];
+for (const [nome, testo, resta] of restano014) { const out = copri(testo); check(`${nome} → ${out}`, out.includes(resta)); }
+check('orario prima di una piazza resta un orario', Core.analyze('Alle 10:30 Piazza Garibaldi 4.').some(e => e.type === 'ORARIO' && e.text === '10:30'));
+check('un termine di salute fuori dalla via resta salute', Core.analyze('È in convalescenza in Via Roma 5.').some(e => e.type === 'SALUTE'));
+
 console.log(`\n${ok} controlli superati, ${ko} non superati.`);
 process.exit(ko ? 1 : 0);
