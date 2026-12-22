@@ -68,15 +68,15 @@ Testi: 2000 ([ai4privacy/open-pii-masking-500k-ai4privacy](https://huggingface.c
 
 Testi: 600 ([gretelai/synthetic_pii_finance_multilingual](https://huggingface.co/datasets/gretelai/synthetic_pii_finance_multilingual), Apache 2.0).
 
-- Dati coperti per intero: **72,7%** (2218 su 3050)
+- Dati coperti per intero: **72,9%** (2222 su 3050)
 - Caratteri di dati personali coperti: **82,7%**
 - Testo normale coperto per eccesso: **10,0%**
 
 | Tipo di dato (etichetta del dataset) | Quanti | Coperti per intero | Caratteri coperti |
 |---|---:|---:|---:|
-| name | 952 | 71,0% | 80,4% |
+| name | 952 | 71,1% | 80,2% |
 | company | 582 | 61,5% | 75,4% |
-| street_address | 462 | 89,4% | 96,1% |
+| street_address | 462 | 90,0% | 96,3% |
 | date | 395 | 62,8% | 71,0% |
 | time | 113 | 43,4% | 54,5% |
 | phone_number | 84 | 90,5% | 91,6% |
@@ -108,15 +108,15 @@ Testi: 600 ([gretelai/synthetic_pii_finance_multilingual](https://huggingface.co
 
 Testi: 600 ([gretelai/synthetic_pii_finance_multilingual](https://huggingface.co/datasets/gretelai/synthetic_pii_finance_multilingual), Apache 2.0).
 
-- Dati coperti per intero: **74,1%** (2260 su 3050)
+- Dati coperti per intero: **74,2%** (2264 su 3050)
 - Caratteri di dati personali coperti: **83,6%**
-- Testo normale coperto per eccesso: **10,5%**
+- Testo normale coperto per eccesso: **10,4%**
 
 | Tipo di dato (etichetta del dataset) | Quanti | Coperti per intero | Caratteri coperti |
 |---|---:|---:|---:|
-| name | 952 | 74,2% | 82,8% |
+| name | 952 | 74,3% | 82,6% |
 | company | 582 | 61,5% | 75,4% |
-| street_address | 462 | 89,6% | 96,3% |
+| street_address | 462 | 90,3% | 96,5% |
 | date | 395 | 63,0% | 71,7% |
 | time | 113 | 44,2% | 54,9% |
 | phone_number | 84 | 90,5% | 93,1% |
