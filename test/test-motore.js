@@ -262,5 +262,23 @@ for (const [nome, testo, resta] of restano014) { const out = copri(testo); check
 check('orario prima di una piazza resta un orario', Core.analyze('Alle 10:30 Piazza Garibaldi 4.').some(e => e.type === 'ORARIO' && e.text === '10:30'));
 check('un termine di salute fuori dalla via resta salute', Core.analyze('È in convalescenza in Via Roma 5.').some(e => e.type === 'SALUTE'));
 
+// 15. Versione 0.15: campi dei file di dati, chi scrive in chat, valute e tassi di cambio
+const v015 = [
+  ['campi JSON con nome, via e città', '{"first_name": "Ella", "last_name": "Kowalski", "street_address": "Via Susan Hills, N8 8SB, Joneston, Italia", "city": "Joneston"}', ['Ella', 'Kowalski', 'Susan Hills', 'N8 8SB', 'Joneston']],
+  ['campi XML', '<party><name>Ella</name><nds:Street>Via 8 Thomas mission</nds:Street><City>Rezzanello</City><LastName>Hansson</LastName></party>', ['Ella', 'Thomas mission', 'Rezzanello', 'Hansson']],
+  ['moduli con nome del campo e valore', 'Field Name: First Name Value: Jennifer  Field Name: Address Line 2 Value: Apt. 151  Field Name: City Value: ROME', ['Jennifer', 'Apt. 151', 'ROME']],
+  ['chi scrive in chat', 'Julin: Potremmo realizzare un gioco\nCelest: Abbiamo bisogno di creare un logo\nFernand: Va bene, ci sentiamo presto!', ['Julin', 'Celest', 'Fernand']],
+];
+for (const [nome, testo, dati] of v015) { const out = copri(testo); for (const d of dati) check(`${nome}: "${d}" ancora visibile in → ${out}`, !out.includes(d)); }
+const restano015 = [
+  ['campi senza un nome restano', '<name>Prodotto Standard</name><name>Invoice</name> {"nome": "Corso base", "address": "da definire", "city": "N/A"}', '<name>Prodotto Standard</name><name>Invoice</name> {"nome": "Corso base", "address": "da definire", "city": "N/A"}'],
+  ['etichette in chat restano', 'Nota: Possiamo spostare la riunione.\nRisposta: Sì, certo.\nAggiornamento: Abbiamo rilasciato la versione 2.\nOperatore: Posso aiutarla?', 'Nota: Possiamo spostare la riunione.\nRisposta: Sì, certo.\nAggiornamento: Abbiamo rilasciato la versione 2.\nOperatore: Posso aiutarla?'],
+  ['nomi delle valute restano', 'Il Franco Svizzero sale, lo Yen Giapponese scende. Lira Sterlina, Dollaro Canadese, Yuan Cinese, Real Brasiliano, Peso Messicano.', 'Il Franco Svizzero sale, lo Yen Giapponese scende. Lira Sterlina, Dollaro Canadese, Yuan Cinese, Real Brasiliano, Peso Messicano.'],
+  ['tassi di cambio non sono orari', 'Euro,Dollaro USA,1,1,1,1.22 Euro,Yen Giapponese,1,1,1,131.25 Euro', 'Euro,Dollaro USA,1,1,1,1.22 Euro,Yen Giapponese,1,1,1,131.25 Euro'],
+];
+for (const [nome, testo, resta] of restano015) { const out = copri(testo); check(`${nome} → ${out}`, out.includes(resta)); }
+check('un nome vero vicino a una valuta resta coperto', !copri('Franco Rossi ha cambiato i Franchi Svizzeri.').includes('Rossi'));
+check('orari col punto restano orari', Core.analyze('Ci vediamo alle 9.30, arrivo 18.15 a Milano.').filter(e => e.type === 'ORARIO').length === 2);
+
 console.log(`\n${ok} controlli superati, ${ko} non superati.`);
 process.exit(ko ? 1 : 0);

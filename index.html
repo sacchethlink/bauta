@@ -289,12 +289,12 @@ a[target="_blank"]:not(.btn):not(.cta):not(:where(nav.links,.steps,.stepbar,.log
     <li><b>Apri</b> <code>index.html</code> con un doppio clic. Si apre nel browser, ma lavora tutto sul tuo computer: puoi anche staccare internet.</li>
   </ol>
   <dl class="peso" aria-label="Dati del file">
-    <div><dt>Peso del file</dt><dd>136 KB</dd></div>
-    <div><dt>Una volta estratto</dt><dd>301 KB</dd></div>
+    <div><dt>Peso del file</dt><dd>139 KB</dd></div>
+    <div><dt>Una volta estratto</dt><dd>307 KB</dd></div>
     <div><dt>Contiene</dt><dd>4 file: strumento, guida, istruzioni, licenza</dd></div>
-    <div><dt>Versione</dt><dd>0.14 · 15/12/2026</dd></div>
+    <div><dt>Versione</dt><dd>0.15 · 22/12/2026</dd></div>
   </dl>
-  <div class="row"><a class="btn primary" id="btnZip" href="bauta.zip" download>Scarica bauta.zip · 136 KB</a><a class="btn" href="guida.html">Leggi la guida</a></div>
+  <div class="row"><a class="btn primary" id="btnZip" href="bauta.zip" download>Scarica bauta.zip · 139 KB</a><a class="btn" href="guida.html">Leggi la guida</a></div>
 </section>
 <div class="app">
 <nav class="steps" aria-label="I quattro passaggi">
@@ -433,7 +433,7 @@ a[target="_blank"]:not(.btn):not(.cta):not(:where(nav.links,.steps,.stepbar,.log
 <div class="cta"><p>Volete regole chiare per usare l'AI con i dati in azienda?</p><a href="https://marcosacchet.netlify.app" target="_blank" rel="noopener">Il caffè lo offro io ☕</a></div>
 <footer>
   <span>Hyper Link di Sacchet Marco &amp; C. s.a.s. · P.IVA IT01219960257 · <a href="https://hyperlink-ai.netlify.app/" target="_blank" rel="noopener">hyperlink-ai.netlify.app</a></span>
-  <span>Bauta · versione 0.14</span>
+  <span>Bauta · versione 0.15</span>
 </footer>
 <p class="fine">Bauta è uno strumento d'esempio, fornito così com'è e senza garanzie. Aiuta a ridurre i dati personali esposti, ma non rende anonimo un testo in senso legale e non sostituisce le regole della tua azienda: anche con i segnaposto, il contesto può permettere di risalire a una persona. Ricontrolla sempre il passaggio 2 prima di inviare. <a href="guida.html">Guida completa</a> · <a href="https://github.com/sacchethlink/bauta" target="_blank" rel="noopener">Codice</a> · Licenza MIT · carattere Figtree (SIL Open Font License)</p>
 </div>
@@ -505,7 +505,7 @@ const Core = (() => {
   // Luoghi generici dentro un edificio e parole di menu: "in Aula 7", "dal Binario 3", "Premi Invio"
   for(const w of words(`sala sale aula aule binario binari gate livello livelli pilastro pilastri industria opzione stanza padiglione lotto invio premi`)) COMMON.add(w);
   // Voci di bilancio in inglese, coperture assicurative e clausole di contratto
-  for(const w of words(`ended equivalents investments investing sold before after goods operating activities payable receivable retained earnings debt reconcile adjustments provided format reports options calculated sample restituzione inizio modifica modifiche rinegoziazione ospedaliero ospedaliera domiciliare intensiva coperture esami diagnostici interventi chirurgici sanitario sanitari bancomat salvadanaio bitcoin ethereum criptovaluta criptovalute`)) COMMON.add(w);
+  for(const w of words(`ended equivalents investments investing sold before after goods operating activities payable receivable retained earnings debt reconcile adjustments provided format reports options calculated sample restituzione inizio modifica modifiche rinegoziazione ospedaliero ospedaliera domiciliare intensiva coperture esami diagnostici interventi chirurgici sanitario sanitari bancomat salvadanaio bitcoin ethereum criptovaluta criptovalute field value`)) COMMON.add(w);
   // Nomi di campi scritti con la maiuscola nei moduli: "Numero di Patente", "Driver License", "Password"
   for(const w of words(`patente patenti license licence password passwd`)) COMMON.add(w);
   // Parole inglesi frequenti nei documenti (solo quelle che non sono anche nomi o cognomi comuni)
@@ -873,6 +873,39 @@ const Core = (() => {
       const s0 = m.index + m[0].length - m[1].length; add(s0, s0+fine, 'LUOGO', {pri:12.95});
     });
 
+    // ---- Campi dei file di dati: il nome del campo dice che cosa c'è dentro ----
+    // "first_name": "Ella", <nds:Street>Via 8 Thomas mission</nds:Street>, <City>Rome</City>, Field Name: City Value: ROME
+    const CAMPO_PERSONA = /^(?:(?:customer|client|cliente|employee|dipendente|patient|paziente|contact|contatto|account|card|holder|beneficiary|beneficiario|sender|mittente|recipient|destinatario|payer|payee|owner|titolare|guest|ospite|passenger|applicant|borrower|lender|insured|policyholder|person|persona|full|first|given|last|family|middle|sur|legal)?(?:holder)?(?:name|nome)|cognome|surname|nomeecognome|cognomeenome|nominativo|intestatario|cardholder|accountholder)$/;
+    const CAMPO_INDIRIZZO = /^(?:street|streetaddress|streetname|address|addressline\d?|line\d|billingaddress|shippingaddress|homeaddress|mailingaddress|postaladdress|residentialaddress|indirizzo|indirizzodiresidenza|indirizzoresidenza|indirizzopostale|residenza|zip|zipcode|postalcode|postcode|cap)$/;
+    const CAMPO_LUOGO = /^(?:city|town|citt[aà]|comune|localit[aà]|birthplace|placeofbirth|cityofbirth|luogodinascita|comunedinascita)$/;
+    const PARTICELLA_NOME = /^(?:de|di|da|del|della|van|von|der|den|du|des|la|le|al|el|bin|ben|ibn|abu|y|e|dos|das)$/i;
+    const valoreCampo = (s0, chiave, v) => {
+      const k = chiave.toLowerCase().replace(/^[a-z0-9]+:/,'').replace(/[^a-zà-ÿ0-9]/g,'');
+      v = v.replace(/[ \t]+$/,''); const lead = v.length - v.replace(/^[ \t]+/,'').length; v = v.trim(); s0 += lead;
+      if(v.length<2 || v.length>80 || /^[\[{(<$%#*_\-]/.test(v) || /[@<>{}\[\]|]/.test(v)) return;
+      if(!/[A-Za-zÀ-ÿ0-9]{2,}/.test(v) || /^(?:n\/?a|null|none|nil|nd|n\.d\.|tbd|tba|xxx+|test|esempio|example|sample|unknown|sconosciut[oa]|vuoto|empty)$/i.test(v)) return;
+      if(CAMPO_PERSONA.test(k)){
+        const ws = v.split(/[ \t]+/);
+        if(ws.length>4 || /\d/.test(v)) return;
+        // deve sembrare un nome: parole con la maiuscola (o particelle), nessuna parola comune
+        // nei campi solo "name"/"nome" anche le parole comuni escludono il valore (tranne i nomi propri noti: "Ella")
+        const generico = /^(?:name|nome)$/.test(k);
+        if(!ws.every(w => PARTICELLA_NOME.test(w) || (/^[A-ZÀ-Þ]/.test(w) && (!generico || FIRST.has(w.toLowerCase()) || !COMMON.has(w.toLowerCase().replace(/[.,]$/,'')))))) return;
+        if(new RegExp(`(?:^|[ \\t])${CO_SUF}$`).test(v)) return;
+        add(s0, s0+v.length, 'PERSONA', {pri:6.9});
+      } else if(CAMPO_INDIRIZZO.test(k)){
+        if(!/[A-Za-zÀ-ÿ0-9]/.test(v[0]) || (/^(?:zip|zipcode|postalcode|postcode|cap)$/.test(k) && !/^[A-Z0-9][A-Z0-9 \-]{2,9}$/.test(v))) return;
+        if(!/\d/.test(v) && !/[A-ZÀ-Ý]/.test(v)) return;
+        add(s0, s0+v.length, 'INDIRIZZO', {pri:7.8});
+      } else if(CAMPO_LUOGO.test(k)){
+        if(/\d/.test(v) || !/^[A-ZÀ-Ý]/.test(v) || v.split(/[ \t]+/).length>5 || COMMON.has(v.toLowerCase())) return;
+        add(s0, s0+v.length, 'LUOGO', {pri:7.85});
+      }
+    };
+    all(/"([A-Za-z_][\w \-]{0,40})"[ \t]*:[ \t]*"([^"\n]{1,90})"/g, m => valoreCampo(m.index + m[0].length - m[2].length - 1, m[1], m[2]));
+    all(/<((?:[A-Za-z][\w\-]*:)?[A-Za-z][\w\-]{0,40})(?:[ \t][^<>\n]*)?>([^<>\n]{1,90})<\/\1>/g, m => valoreCampo(m.index + m[0].lastIndexOf(m[2] + '</'), m[1], m[2]));
+    all(/(?<![A-Za-z])Field Name:[ \t]*([A-Za-z][A-Za-z0-9 _\-]{0,40}?)[ \t]+Value:[ \t]*([^\n]{1,90}?)(?=[ \t]{2,}|[ \t]*\n|[ \t]*$|[ \t]+Field Name:)/g, m => valoreCampo(m.index + m[0].length - m[2].length, m[1], m[2]));
+
     // ---- Persone ----
     const toks = [...text.matchAll(/[A-Za-zÀ-ÖØ-öø-ÿ]+(?:['\-][A-Za-zÀ-ÖØ-öø-ÿ]+)*/g)].map(m=>({s:m.index,e:m.index+m[0].length,w:m[0]}));
     const adj = (a,b) => /^[  ]{1,2}$/.test(text.slice(a.e,b.s));
@@ -896,8 +929,12 @@ const Core = (() => {
       return parts;
     }
     const persons = [];
+    // nomi di valute non sono persone né luoghi: "Franco Svizzero", "Yen Giapponese", "Dollaro Canadese"
+    const valuta = new Uint8Array(text.length+1);
+    all(/(?<![A-Za-zÀ-ÿ])(?:[Dd]ollar[oi]|[Ff]ranc[oi]|[Yy]en|[Yy]uan|[Rr]enminbi|[Ll]ir[ae]|[Ss]terlin[ae]|[Rr]eal|[Pp]es[oi]|[Rr]upi[ae]|[Rr]ubl[oi]|[Cc]oron[ae]|[Ww]on|[Rr]and|[Zz]loty|[Ff]iorin[oi]|[Dd]inar[oi]|[Dd]irham|[Rr]iyal|[Ss]hekel|[Bb]aht|[Rr]inggit|[Ff]orint)[ \t]+(?:[Ss]tatunitens[ei]|[Aa]merican[oi]|[Gg]iappones[ei]|[Cc]ines[ei]|[Ss]vizzer[oi]|[Ss]terlin[ae]|[Aa]ustralian[oi]|[Cc]anades[ei]|[Bb]rasilian[oi]|[Mm]essican[oi]|[Ii]ndian[ae]|[Ii]ndonesian[ae]|[Rr]uss[oi]|[Ss]udafrican[oi]|[Nn]orveges[ei]|[Dd]anes[ei]|[Ss]vedes[ei]|[Cc]ec[ah]e?|[Pp]olacc[oi]|[Uu]ngheres[ei]|[Tt]urc[ah]e?|[Nn]eozelandes[ei]|[Ss]ingaporian[oi]|[Hh]ongkonghes[ei]|[Cc]orean[oi]|[Ss]udcorean[oi]|[Tt]ailandes[ei]|[Mm]alaysian[oi]|[Aa]rgentin[oi]|[Cc]ilen[oi]|[Cc]olombian[oi]|[Ii]sraelian[oi]|[Ss]audit[ae]?|[Ee]gizian[ae]|[Rr]omen[oi]|[Bb]ulgar[oi]|[Cc]roat[ae]|[Ss]erb[oi]|[Ii]slandes[ei]|[Bb]ritannic[ah]e?|[Ee]urope[oi]|USA|di Hong Kong)(?![A-Za-zÀ-ÿ])/g, m => { for(let i=m.index;i<m.index+m[0].length;i++) valuta[i]=1; });
     const pushPerson = parts => {
       if(!parts.length) return;
+      if(parts.some(p => valuta[p.s])) return;
       const s = parts[0].s, e = parts[parts.length-1].e;
       const nonFirst = parts.filter(p=>!FIRST.has(p.w.toLowerCase()));
       const surname = nonFirst.length ? nonFirst[nonFirst.length-1].w : (parts.length>1 ? parts[parts.length-1].w : null);
@@ -1011,8 +1048,11 @@ const Core = (() => {
     });
 
     // ---- Orari ----
+    const DOPO_VALUTA = /^[ \t]*(?:€|\$|£|%|euro|eur|usd|chf|gbp|jpy|dollar[oi]|franch?[oi]|yen|sterlin[ae])(?![A-Za-zÀ-ÿ])/i;
     all(/(?<![\d:.\/])(?:[01]?\d|2[0-3])[:.][0-5]\d(?::[0-5]\d)?(?:\s?(?:AM|PM|am|pm|a\.m\.|p\.m\.))?(?:\s?(?:CET|CEST|UTC|GMT|BST|EST|EDT|PST|PDT)(?:[+\-]\d{1,2})?(?![\w]))?(?![\d:\/]|[.,]\d)/g, m => {
       if(/\./.test(m[0]) && !/^\s*$/.test('') && !/(?:alle|ore|dalle|entro le|verso le|h)\s*$/i.test(text.slice(Math.max(0,m.index-12), m.index))) return; // 9.30 solo con "alle", "ore"
+      // con il punto, un numero seguito da una valuta o in mezzo a un elenco di numeri è un importo o un tasso, non un orario: "1,1,1,1.22 Euro"
+      if(/^\d{1,2}\.\d{2}$/.test(m[0]) && (DOPO_VALUTA.test(text.slice(m.index+m[0].length, m.index+m[0].length+8)) || /(?:\d[ \t]*[,;|][ \t]*|[€$£][ \t]*)$/.test(text.slice(Math.max(0,m.index-4), m.index)))) return;
       add(m.index, m.index+m[0].length, 'ORARIO');
     });
     all(/(?<![\w])(?:alle|dalle|alle ore|ore|entro le|verso le)\s+(?:[01]?\d|2[0-4])(?:\s+e\s+(?:\d{1,2}|mezza|un quarto|tre quarti))?(?![\w:\d]|\.\d)/gi, m => { const s0 = /^(?:alle |dalle )?ore\s/i.test(m[0]) ? m.index + m[0].search(/ore\s/i) : m.index + m[0].search(/\d/); add(s0, m.index+m[0].length, 'ORARIO'); });
@@ -1103,7 +1143,9 @@ const Core = (() => {
     // parole che aprono una frase prima di "puoi", "hai"…: participi, gerundi e avverbi
     const APERTURA = /(?:ato|ata|ati|ate|ito|ita|uto|uta|etto|atto|itto|ando|endo|mente|zione)$|^(?:dopodiché|pertanto|successivamente|altrimenti|appena|eventualmente|congratulazioni|complimenti|benvenut[oaie]|auguri|insieme|anzitutto|innanzitutto|stavolta|peccato|davvero|esatto|fantastico|benissimo|volentieri|buonanotte|fine)$|issim[oaie]$/;
     const VOCATIVO_NO = /^(?:ricorda|attenzione|scusa|scusate|senti|ascolta|guarda|dai|ok|okay|bene|certo|perfetto|ottimo|importante|nota|inoltre|infine|purtroppo|ecco|allora|comunque|intanto|quindi|insomma|dunque|amico|amica|amici|ragazzi|ragazze|tesoro|caro|cara|capo|mamma|papà|nonna|nonno|dottore|dottoressa|professore|professoressa|signore|signora|collega|colleghi|team|tutti)$/;
-    const CHAT_DOPO = /^:[ \t]*(?:['"“‘]|(?:Ciao|Grazie|Salve|Buongiorno|Buonasera|Certo|Perfetto|Sì|Ok|Okay|Ehi|Hey|Esatto|Fantastico|Ottimo|Benissimo|Volentieri)(?![A-Za-zÀ-ÿ]))/;
+    const CHAT_DOPO = /^:[ \t]*(?:['"“‘]|(?:Ciao|Grazie|Salve|Buongiorno|Buonasera|Certo|Perfetto|Sì|Ok|Okay|Ehi|Hey|Esatto|Fantastico|Ottimo|Benissimo|Volentieri|Va bene|Vabbè|D'accordo|Assolutamente|Ottima idea|Bella idea|Che ne dici|Hai ragione|Anch'io|Anche io|Figurati|Scusami|Magari|Sicuro|Sicuramente|Beh|Wow|Potremmo|Possiamo|Potrei|Posso|Puoi|Potresti|Abbiamo|Avete|Hai|Siamo|Sei|Vorrei|Vorresti|Voglio|Penso|Credo|Direi|Dobbiamo|Facciamo|Ci sentiamo|Ci vediamo|A presto|Mi piace|Mi piacerebbe|Mi sembra|Ti va|Ti piace|Ti ringrazio)(?![A-Za-zÀ-ÿ']))/;
+    // chi scrive in chat è una persona, non un'etichetta del testo: "Julin: Potremmo…" sì, "Nota: Possiamo…" no
+    const CHAT_NO = /^(?:nota|note|risposta|risposte|domanda|domande|esempio|esempi|messaggio|testo|utente|user|cliente|operatore|assistente|assistant|system|sistema|bot|agente|moderatore|admin|amministratore|docente|insegnante|studente|paziente|medico|intervistatore|intervistato|ospite|conduttore|giornalista|soluzione|consiglio|suggerimento|aggiornamento|avviso|avvertenza|promemoria|riassunto|sintesi|conclusione|commento|citazione|frase|titolo|oggetto|descrizione|obiettivo|scopo|motivo|richiesta|problema|stato|esito|io|tu|lui|lei|noi|voi|loro|tutti|team|staff|supporto|assistenza|redazione|ufficio|segreteria|direzione|azienda|società|organizzatori|partecipanti)$|(?:zione|sione|mento|menti|ità|ezza|anza|enza|aggio|ista|tore|trice|ente|ante|ario|aria|orio|oria)$/;
     const lowerSeen = new Set();
     for(const t of toks) if(/^[a-zà-öø-ÿ]/.test(t.w)) lowerSeen.add(t.w.toLowerCase());
     const lineOf = pos => { const a = text.lastIndexOf('\n', pos-1)+1; let b = text.indexOf('\n', pos); if(b<0) b=text.length; return text.slice(a,b); };
@@ -1114,7 +1156,7 @@ const Core = (() => {
     const candidateCap = t => {
       const w=t.w, lw=w.toLowerCase();
       if(!isCap(w) && !camelTok(t)) return false;
-      if(COMMON.has(lw) || never.has(lw)) return false;
+      if(COMMON.has(lw) || never.has(lw) || valuta[t.s]) return false;
       if(/^[A-ZÀ-Þ]{2,}$/.test(w) && (w.length<=3 || ACRONYM_OK.has(lw))) return FIRST.has(lw);
       return true;
     };
@@ -1133,7 +1175,7 @@ const Core = (() => {
         // nomi scritti tutti attaccati (TechSolutions, UniCredit) non sono mai parole comuni a inizio frase
         if(camelTok(t)) return true;
         // a inizio frase, un nome seguito da un'azione di una persona: "Wilfridus ha letto", "Momodou sta cercando", "Oranee vuole creare"
-        if(!headingLine(t.s) && !QUANTI.has(lw) && !/mente$/.test(lw) && (AZIONE_DOPO.test(text.slice(t.e, t.e+40)) || (/(?:^|\n)[ \t]*$/.test(text.slice(Math.max(0,t.s-20), t.s)) && CHAT_DOPO.test(text.slice(t.e, t.e+20))))) return true;
+        if(!headingLine(t.s) && !QUANTI.has(lw) && !/mente$/.test(lw) && (AZIONE_DOPO.test(text.slice(t.e, t.e+40)) || (/(?:^|\n)[ \t]*$/.test(text.slice(Math.max(0,t.s-20), t.s)) && !CHAT_NO.test(lw) && CHAT_DOPO.test(text.slice(t.e, t.e+24))))) return true;
         // a inizio riga, chi viene chiamato per nome: "Lygia, puoi aiutarmi", "Sabesh, per favore conferma"
         if(!headingLine(t.s) && !QUANTI.has(lw) && !APERTURA.test(lw) && !VOCATIVO_NO.test(lw) && /(?:^|\n)[ \t]*$/.test(text.slice(Math.max(0,t.s-20), t.s)) && VOCATIVO_DOPO.test(text.slice(t.e, t.e+25))) return true;
         if(!headingLine(t.s) && !QUANTI.has(lw) && !APERTURA.test(lw) && !VOCATIVO_NO.test(lw)){
